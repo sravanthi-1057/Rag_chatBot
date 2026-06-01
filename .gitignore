@@ -1,0 +1,21 @@
+# Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+
+# Environment Variables
+.env
+backend/.env
+
+# FAISS Index
+backend/faiss_index/
+
+# Node
+frontend/node_modules/
+
+# Next.js
+frontend/.next/
+
+# macOS
+.DS_Store
