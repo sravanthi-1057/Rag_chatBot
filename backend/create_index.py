@@ -29,8 +29,8 @@ for filename in os.listdir(PDF_FOLDER):
 print(f"Loaded {len(documents)} pages")
 
 splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=200
+    chunk_size=2000,
+    chunk_overlap=400
 )
 
 chunks = splitter.split_documents(documents)

@@ -25,16 +25,20 @@ def ask_question(question: str):
 
     results = vector_db.similarity_search_with_score(
     question,
-    k=5
+    k=15
     )
 
     docs = []
 
     for doc, score in results:
 
-        print("Score:", score)
+        print("\n====================")
+        print("QUESTION:", question)
+        print("SCORE:", score)
+        print(doc.page_content[:1000])
+        print("====================")
 
-        docs.append(doc)
+    docs.append(doc)
 
     context = ""
 
@@ -60,22 +64,28 @@ def ask_question(question: str):
         context += doc.page_content + "\n\n"
 
     prompt = f"""
-Answer ONLY from the supplied context.
+You are a RAG assistant.
 
-If the answer is not available,
-say:
+Answer ONLY using the supplied context.
+
+The context may contain tables extracted from PDFs.
+
+Carefully analyze the context before answering.
+
+If the answer exists in the context,
+provide a concise answer.
+
+If the answer does not exist in the context,
+reply exactly:
 
 I could not find that information.
 
 Context:
-
 {context}
 
 Question:
-
 {question}
 """
-
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
         temperature=0,

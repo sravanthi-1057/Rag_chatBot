@@ -24,6 +24,10 @@ def rebuild_index():
             documents.extend(
                 loader.load()
             )
+            for doc in documents[:2]:
+                print("\n========== PAGE ==========")
+                print(doc.page_content[:2000])
+                print("\n==========================")
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,

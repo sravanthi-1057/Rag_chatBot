@@ -6,7 +6,8 @@ from pydantic import BaseModel
 from pathlib import Path
 import shutil
 from fastapi.middleware.cors import CORSMiddleware
-from rag import ask_question
+from router import Router
+
 
 app = FastAPI(
     title="DocuMind API"
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 
 PDF_DIR = Path("pdfs")
+router = Router()
 PDF_DIR.mkdir(exist_ok=True)
 
 class ChatRequest(BaseModel):
@@ -48,10 +50,12 @@ def get_documents():
         "documents": files
     }
 
-
 @app.post("/chat")
 def chat(data: ChatRequest):
-    return ask_question(data.message)
+
+    return router.route(
+        data.message
+    )
 
 
 @app.post("/upload")
